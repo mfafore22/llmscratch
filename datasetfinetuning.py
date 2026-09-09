@@ -3,6 +3,8 @@ import zipfile
 import os
 from pathlib import Path
 
+import pandas as pd
+
 url = "https://archive.ics.uci.edu/static/public/228/sms+spam+collection.zip"
 zip_path = "sms_spam_collection.zip"
 extracted_path = "sms_spam_collection"
@@ -30,3 +32,8 @@ def download_and_unzip_spam_data(
 
 if __name__ == "__main__":
     download_and_unzip_spam_data(url, zip_path, extracted_path, data_file_path)
+
+    df = pd.read_csv(
+        data_file_path, sep="\t", header=None, names=["Label", "Text"]
+    )
+    print(df)
