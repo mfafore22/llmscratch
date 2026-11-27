@@ -12,7 +12,7 @@ This project is different from the attention mechanism repo on my GitHub. That o
 - [x] Full GPT architecture
 - [x] Pretraining loop (train/val loss, loss plot, temperature + top-k sampling)
 - [x] Loading OpenAI's pretrained GPT-2 weights
-- [ ] Fine-tuning for classification (SMS spam) — in progress: data downloaded, balancing and train/val/test split being built
+- [ ] Fine-tuning for classification (SMS spam) — in progress: data downloaded, balanced and split into train/val/test
 - [ ] Instruction fine-tuning
 - [ ] Alignment (DPO/RLHF, beyond the book)
 
@@ -57,7 +57,7 @@ This project is different from the attention mechanism repo on my GitHub. That o
 
 ### Classification fine-tuning (in progress)
 - `datasetfinetuning.py` — downloads the UCI SMS Spam Collection into `sms_spam_collection/` and loads it with pandas
-- `balanceddataset.py` — undersamples "ham" to match the "spam" count (still needs `import pandas as pd` and a loaded `df` before it runs)
+- `balanceddataset.py` — loads the TSV and undersamples "ham" to match the "spam" count (747 each)
 - `randomsplit.py` — shuffles and splits the balanced data 70/10/20 into train/validation/test
 
 ## Why two tokenizers
